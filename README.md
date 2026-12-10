@@ -24,7 +24,7 @@ You give it the school's data (classes, subjects, teachers, bell timings). It wo
 12. [Folder structure](#12-folder-structure)
 13. [Assumptions and limitations](#13-assumptions-and-limitations)
 14. [Troubleshooting](#14-troubleshooting)
-15. [Deploying to Azure](#15-deploying-to-azure)
+
 
 ---
 
@@ -482,12 +482,3 @@ school-timetable-solver/
 | `PostgreSQL not reachable` in the console | Wrong password or PostgreSQL not running. Check the connection string in User Secrets |
 | `DllNotFoundException` for OR-Tools | Use 64-bit Windows and install the latest Microsoft Visual C++ Redistributable (x64) |
 | Generate seems stuck | Normal: it takes up to the time limit (3 minutes) |
-
----
-
-## 15. Deploying to Azure
-
-* **API:** Azure App Service (Linux, .NET 8), using `backend/Dockerfile`. Set the connection string in App Settings. Choose a plan with several CPU cores; the solver uses all of them.
-* **Database:** Azure Database for PostgreSQL (Flexible Server). Run `database/schema.sql` or let the API create the tables.
-* **Website:** Azure App Service (Node 20), using `frontend/Dockerfile`, with `NEXT_PUBLIC_API_URL` set to the API address.
-* **CI/CD:** the GitHub Actions workflow already builds and tests the project; a deploy step can be added, or the same pipeline can run in Azure DevOps with tasks tracked in Azure Boards.
