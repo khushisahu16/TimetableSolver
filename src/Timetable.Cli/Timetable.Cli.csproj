@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>timetable</AssemblyName>
+    <RootNamespace>Timetable.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Timetable.Core\Timetable.Core.csproj" />
+  </ItemGroup>
+
+</Project>
